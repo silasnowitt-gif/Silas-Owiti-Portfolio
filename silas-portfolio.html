@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silas Owiti - Art Director & Brand Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0F0F0F;
+            color: #FFFFFF;
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 15, 15, 0.95);
+        }
+
+        nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav-logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        nav-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.95rem;
+            color: #CCCCCC;
+        }
+
+        nav-links a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav-links a:hover {
+            color: #D4AF37;
+        }
+
+        /* Sections */
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 2rem;
+            text-align: center;
+            padding-top: 6rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #AAAAAA;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #D4AF37;
+            color: #0F0F0F;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .chevron {
+            position: absolute;
+            bottom: 3rem;
+            animation: bounce 2s infinite;
+            color: #D4AF37;
+            width: 32px;
+            height: 32px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* Work Section */
+        .work {
+            padding: 5rem 2rem;
+        }
+
+        .work h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #AAAAAA;
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.15);
+        }
+
+        .project-category {
+            color: #D4AF37;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-client {
+            color: #AAAAAA;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .project-description {
+            color: #CCCCCC;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .skill-tag {
+            background: rgba(212, 175, 55, 0.15);
+            color: #D4AF37;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .view-portfolio {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .view-portfolio p {
+            color: #AAAAAA;
+            margin-bottom: 1rem;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Clients Section */
+        .clients {
+            padding: 4rem 2rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .clients .container {
+            text-align: center;
+        }
+
+        .clients-title {
+            font-size: 1.1rem;
+            color: #D4AF37;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+        }
+
+        .client-item {
+            text-align: center;
+        }
+
+        .client-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .client-category {
+            color: #AAAAAA;
+            font-size: 0.85rem;
+        }
+
+        /* Skills Section */
+        .about {
+            padding: 5rem 2rem;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .skill-category h3 {
+            color: #D4AF37;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            color: #CCCCCC;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+        }
+
+        .about-box {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .about-box h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .about-box p {
+            color: #CCCCCC;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            color: #AAAAAA;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .contact-link-primary {
+            background: #D4AF37;
+            color: #0F0F0F;
+        }
+
+        .contact-link-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+
+        .contact-link-secondary {
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid #FFFFFF;
+        }
+
+        .contact-link-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            color: #D4AF37;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .social-link:hover {
+            color: #FFFFFF;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888888;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <nav-content>
+            <nav-logo>S.O</nav-logo>
+            <nav-links>
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav-links>
+        </nav-content>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Art Director &<br>Brand Designer</h1>
+            <p>10 years building brands for Africa's most competitive markets. Specializing in campaign strategy, brand identity, and premium product positioning.</p>
+            <div class="hero-cta">
+                <a href="#work" class="btn btn-primary">View Work</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+    </section>
+
+    <!-- Work Section -->
+    <section class="work" id="work">
+        <div class="container">
+            <h2>Selected Work</h2>
+            <p class="section-subtitle">Featured campaigns, brand identities, and product launches</p>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <p class="project-category">Campaign & Social</p>
+                    <h3 class="project-title">Jameson Re-Fix Campaign</h3>
+                    <p class="project-client">Pernod Ricard</p>
+                    <p class="project-description">Mysterious teaser campaign building brand mystique through sequenced social content for major East African event.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Campaign Strategy</span>
+                        <span class="skill-tag">Social Media</span>
+                        <span class="skill-tag">Motion Graphics</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <p class="project-category">Campaign</p>
+                    <h3 class="project-title">LG Side-by-Side Campaign</h3>
+                    <p class="project-client">LG Electronics</p>
+                    <p class="project-description">Large-format campaign showcasing colossal fridge capacity through nature-scale environments. Print, digital, and retail formats.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Campaign Art Direction</span>
+                        <span class="skill-tag">3D Visualization</span>
+                        <span class="skill-tag">Retail Marketing</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <p class="project-category">Social & Branding</p>
+                    <h3 class="project-title">Crown Paints Social Strategy</h3>
+                    <p class="project-client">Crown Paints Kenya</p>
+                    <p class="project-description">Multi-phase social campaigns for eco-friendly and seasonal product lines. Built visual identity across Instagram and Facebook.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Social Strategy</span>
+                        <span class="skill-tag">Brand Identity</span>
+                        <span class="skill-tag">Content Creation</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <p class="project-category">Branding & Packaging</p>
+                    <h3 class="project-title">Mock & Proper Wine</h3>
+                    <p class="project-client">Spirits Brand</p>
+                    <p class="project-description">Premium wine brand positioning through sophisticated packaging design and lifestyle campaign visuals.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Packaging Design</span>
+                        <span class="skill-tag">Brand Positioning</span>
+                        <span class="skill-tag">Lifestyle Photography</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card">
+                    <p class="project-category">Campaign & Motion</p>
+                    <h3 class="project-title">Sendy Fulfillment Campaign</h3>
+                    <p class="project-client">Sendy Ltd</p>
+                    <p class="project-description">Bold multi-platform social campaign launching Ksh. 49 fulfillment service. Animated assets and campaign creative.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Motion Graphics</span>
+                        <span class="skill-tag">Social Campaign</span>
+                        <span class="skill-tag">Brand Messaging</span>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card">
+                    <p class="project-category">Digital Banking</p>
+                    <h3 class="project-title">NCBA Loop Social Assets</h3>
+                    <p class="project-client">NCBA Bank</p>
+                    <p class="project-description">Social media creative building Loop's digital banking identity through product education and lifestyle content.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Social Media Creative</span>
+                        <span class="skill-tag">Product Education</span>
+                        <span class="skill-tag">Digital Strategy</span>
+                    </div>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="project-card">
+                    <p class="project-category">Product Development</p>
+                    <h3 class="project-title">Bella Donna Sanitary Products</h3>
+                    <p class="project-client">Royal Converters Ltd</p>
+                    <p class="project-description">Complete brand-to-shelf journey from naming and identity through packaging design and retail launch.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Brand Identity</span>
+                        <span class="skill-tag">Packaging Design</span>
+                        <span class="skill-tag">Product Development</span>
+                    </div>
+                </div>
+
+                <!-- Project 8 -->
+                <div class="project-card">
+                    <p class="project-category">Branding</p>
+                    <h3 class="project-title">Eminent Sounds Brand Identity</h3>
+                    <p class="project-client">Eminent Sounds</p>
+                    <p class="project-description">Complete visual identity system including monogram, typography, stationery, and event collateral for music production company.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Logo Design</span>
+                        <span class="skill-tag">Brand System</span>
+                        <span class="skill-tag">Brand Architecture</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-portfolio">
+                <p>Want to see more?</p>
+                <a href="https://drive.google.com/drive/folders/1NvDyo46_0yIeIyll9yK_Tpm58PSh3hFx" target="_blank" class="btn-outline">View Full Portfolio ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="clients">
+        <div class="container">
+            <h3 class="clients-title">Trusted by leading brands</h3>
+            <div class="clients-grid">
+                <div class="client-item">
+                    <p class="client-name">LG</p>
+                    <p class="client-category">Electronics</p>
+                </div>
+                <div class="client-item">
+                    <p class="client-name">Crown Paints</p>
+                    <p class="client-category">Paints & Coatings</p>
+                </div>
+                <div class="client-item">
+                    <p class="client-name">NCBA Loop</p>
+                    <p class="client-category">Fintech</p>
+                </div>
+                <div class="client-item">
+                    <p class="client-name">Sendy</p>
+                    <p class="client-category">Logistics</p>
+                </div>
+                <div class="client-item">
+                    <p class="client-name">Pernod Ricard</p>
+                    <p class="client-category">Spirits</p>
+                </div>
+                <div class="client-item">
+                    <p class="client-name">Vivo</p>
+                    <p class="client-category">Mobile</p>
+                </div>
+                <div class="client-item">
+                    <p class="client-name">Optica Kenya</p>
+                    <p class="client-category">Retail</p>
+                </div>
+                <div class="client-item">
+                    <p class="client-name">Royal Converters</p>
+                    <p class="client-category">FMCG</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About/Skills Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>Skills & Expertise</h2>
+
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Creative Direction</h3>
+                    <ul class="skill-list">
+                        <li>Campaign Strategy</li>
+                        <li>Art Direction</li>
+                        <li>Brand Positioning</li>
+                        <li>Creative Concepting</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Design</h3>
+                    <ul class="skill-list">
+                        <li>Brand Identity</li>
+                        <li>Logo Design</li>
+                        <li>Packaging Design</li>
+                        <li>Environmental Branding</li>
+                        <li>Typography</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Visual Production</h3>
+                    <ul class="skill-list">
+                        <li>3D Visualization</li>
+                        <li>Motion Graphics</li>
+                        <li>Photography Direction</li>
+                        <li>Illustration</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Digital & Social</h3>
+                    <ul class="skill-list">
+                        <li>Social Media Strategy</li>
+                        <li>Content Creation</li>
+                        <li>Campaign Execution</li>
+                        <li>Video Production</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Tools</h3>
+                    <ul class="skill-list">
+                        <li>Adobe Photoshop</li>
+                        <li>Illustrator</li>
+                        <li>InDesign</li>
+                        <li>After Effects</li>
+                        <li>Premiere Pro</li>
+                        <li>Cinema 4D</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="about-box">
+                <h3>About Me</h3>
+                <p>I'm a creative director with 10 years of experience building brands across East Africa's most competitive markets. My work spans campaign strategy, brand identity, product development, and 3D visualization.</p>
+                <p>I believe great design is the intermediary between information and understanding. Every project is an opportunity to create work that sparks inspiration and drives meaningful results for brands and their audiences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2>Let's Work Together</h2>
+            <p>I'm available for senior creative roles, brand consultancy, and ongoing partnerships. Let's discuss how I can help your brand grow.</p>
+
+            <div class="contact-buttons">
+                <a href="mailto:silasnowitt@gmail.com" class="contact-link contact-link-primary">
+                    <span>📧</span> silasnowitt@gmail.com
+                </a>
+                <a href="tel:+254701348063" class="contact-link contact-link-secondary">
+                    <span>📱</span> +254 701 348 063
+                </a>
+            </div>
+
+            <div class="contact-social">
+                <a href="https://drive.google.com/drive/folders/1NvDyo46_0yIeIyll9yK_Tpm58PSh3hFx" target="_blank" class="social-link">Portfolio ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Silas Owiti. All rights reserved. | Nairobi, Kenya</p>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
